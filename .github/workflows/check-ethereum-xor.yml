@@ -1,0 +1,27 @@
+name: Ethereum XOR registry
+
+on:
+  pull_request:
+    paths:
+      - 'chains/v*/chains.json'
+      - 'tests/test_ethereum_xor.py'
+      - '.github/workflows/check-ethereum-xor.yml'
+  push:
+    branches: [master]
+    paths:
+      - 'chains/v*/chains.json'
+      - 'tests/test_ethereum_xor.py'
+      - '.github/workflows/check-ethereum-xor.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+      - run: python3 tests/test_ethereum_xor.py
