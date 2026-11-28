@@ -7,7 +7,6 @@ on:
       - 'tests/test_ethereum_xor.py'
       - '.github/workflows/check-ethereum-xor.yml'
   push:
-    branches: [master]
     paths:
       - 'chains/v*/chains.json'
       - 'tests/test_ethereum_xor.py'
